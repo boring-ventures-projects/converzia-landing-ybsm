@@ -1,0 +1,1156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --converzia-dark: 225 15% 7%;
+    --converzia-lime: 69 89% 59%;
+    --converzia-light: 0 0% 98%;
+    
+    /* Variables para Radix UI */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  /* Animación de pulso suave personalizada */
+  @keyframes pulse-smooth {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+  
+  .animate-pulse-smooth {
+    animation: pulse-smooth 2s ease-in-out infinite;
+  }
+  
+  html, body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    min-height: 100vh;
+    /* Asegurar que el stacking context esté configurado correctamente */
+    isolation: isolate;
+    /* Soporte para safe-area en móviles con notch - solo en body */
+  }
+  
+  body {
+    /* Soporte para safe-area en móviles con notch */
+    padding-top: env(safe-area-inset-top, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  :root {
+    color-scheme: light dark;
+  }
+  html {
+    background-color: #0a0a0a; /* Dark mode por defecto */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  html.dark {
+    background-color: #0a0a0a;
+  }
+  html:not(.dark) {
+    background-color: white;
+  }
+  
+  /* Fix específico para iOS - forzar el color del viewport */
+  @supports (-webkit-touch-callout: none) {
+    html {
+      background-color: #0a0a0a !important;
+    }
+    html:not(.dark) {
+      background-color: white !important;
+    }
+  }
+  
+  /* Mejorar experiencia táctil en móvil */
+  @media (max-width: 768px) {
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    button, a {
+      min-height: 44px;
+      min-width: 44px;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    /* Scroll más suave en móvil */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Fix para iOS Safari */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Prevenir zoom en inputs en iOS */
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--converzia-dark)), hsl(225 25% 12%));
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--converzia-lime)), hsl(69 89% 65%));
+  }
+  
+  .shadow-elegant {
+    box-shadow: 0 10px 40px -10px hsl(var(--converzia-dark) / 0.1);
+  }
+  
+  .shadow-lime {
+    box-shadow: 0 10px 30px -10px hsl(var(--converzia-lime) / 0.3);
+  }
+  
+  .shadow-card {
+    box-shadow: 0 4px 20px -4px hsl(var(--converzia-dark) / 0.08);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--converzia-lime) / 0.5);
+  }
+  
+  /* Fix para problemas de hover con navbar */
+  .hover-safe {
+    position: relative;
+    z-index: 1;
+    transform: translateZ(0);
+    isolation: isolate;
+  }
+  
+  .hover-safe:hover {
+    z-index: 60;
+    transform: translateZ(0);
+  }
+  
+  /* Asegurar que las animaciones de hover funcionen correctamente */
+  .hover-animation-safe {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  
+  /* Fix para alineación de secciones con navbar fijo */
+  .section-scroll-fix {
+    scroll-margin-top: 100px;
+    scroll-snap-margin-top: 100px;
+  }
+}
+
+/* Animaciones para hover cards y componentes */
+@layer utilities {
+  .animate-in {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+  
+  .animate-out {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+  
+  .fade-in-0 {
+    animation-name: fade-in-0;
+  }
+  
+  .fade-out-0 {
+    animation-name: fade-out-0;
+  }
+  
+  .zoom-in-95 {
+    animation-name: zoom-in-95;
+  }
+  
+  .zoom-out-95 {
+    animation-name: zoom-out-95;
+  }
+  
+  .slide-in-from-top-2 {
+    animation-name: slide-in-from-top-2;
+  }
+  
+  .slide-in-from-right-2 {
+    animation-name: slide-in-from-right-2;
+  }
+  
+  .slide-in-from-bottom-2 {
+    animation-name: slide-in-from-bottom-2;
+  }
+  
+  .slide-in-from-left-2 {
+    animation-name: slide-in-from-left-2;
+  }
+}
+
+@keyframes fade-in-0 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out-0 {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out-95 {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slide-in-from-top-2 {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-right-2 {
+  from {
+    opacity: 0;
+    transform: translateX(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-bottom-2 {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-left-2 {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  min-width: max-content;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 40s linear infinite;
+  min-width: max-content;
+}
+
+/* Asegurar que el marquee sea visible */
+.marquee-container {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+/* Estilos específicos para el carrusel */
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  animation: marquee 40s linear infinite;
+  min-width: max-content;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* Sistema de navegación definitivo */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Z-index para navbars */
+#main-navbar {
+  z-index: 100;
+}
+
+#tubelight-navbar {
+  z-index: 90;
+}
+
+/* Fix definitivo para la navegación */
+section[id] {
+  scroll-margin-top: 0px;
+  /* Asegurar que las secciones ocupen toda la pantalla visible */
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Asegurar que las secciones tengan el espaciado correcto */
+section[id="services"],
+section[id="about"],
+section[id="reviews"],
+section[id="metrics"],
+section[id="contact"] {
+  /* Scroll-margin será ajustado dinámicamente por JavaScript */
+  scroll-margin-top: 0px;
+  /* Asegurar que el contenido se distribuya correctamente */
+  justify-content: flex-start;
+}
+
+/* Optimizaciones específicas para móvil */
+@media (max-width: 768px) {
+  section[id] {
+    min-height: 90vh;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  section[id="reviews"],
+  section[id="contact"] {
+    min-height: 85vh;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Fix específico para el hero */
+#top {
+  scroll-margin-top: 0px;
+  min-height: 100vh;
+}
+
+/* Animación pulsante para botones */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-color);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(132, 204, 22, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse-color);
+  }
+}
+
+.animate-pulse {
+  animation: pulse var(--duration, 1.5s) ease-out infinite;
+}
+
+/* Fixes específicos para iOS */
+@supports (-webkit-touch-callout: none) {
+  /* Fix inmediato para el viewport en iOS */
+  html {
+    background-color: #0a0a0a !important;
+  }
+  
+  html:not(.dark) {
+    background-color: white !important;
+  }
+  /* iOS Safari específico */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Fix para pantalla blanca en iOS */
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Fix para problemas de renderizado en iOS */
+  * {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  
+  /* Fix para botones en iOS */
+  button, a {
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Fix para scroll en iOS */
+  section {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Fix para el navbar en iOS */
+  #tubelight-navbar {
+    position: fixed !important;
+    z-index: 60 !important;
+    transform: translateX(-50%) !important;
+    -webkit-transform: translateX(-50%) !important;
+  }
+  
+  /* Fix específico para Dynamic Island y notch en iOS */
+  html {
+    /* Usar el mismo color base que el header - forzar con !important */
+    background-color: #0a0a0a !important;
+    /* Asegurar que el fondo se extienda hasta el safe area */
+    padding-top: env(safe-area-inset-top, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+  
+  /* Asegurar que el body tenga el fondo correcto en iOS */
+  body {
+    background-color: #0a0a0a !important;
+    /* Remover padding del body en iOS ya que está en html */
+    padding: 0 !important;
+  }
+  
+  /* Crear un pseudo-elemento para el safe area que coincida con el header */
+  html::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0);
+    background-color: rgba(10, 10, 10, 0.95) !important; /* Color directo del header */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 49; /* Justo debajo del navbar */
+    pointer-events: none;
+  }
+  
+  /* Soporte para modo claro en iOS */
+  html:not(.dark)::before {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  /* Fix para el navbar principal en iOS con Dynamic Island */
+  #main-navbar {
+    background-color: rgba(10, 10, 10, 0.95) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 50 !important; /* Asegurar que esté por encima del safe area */
+  }
+  
+  /* Fix adicional para el viewport en iOS - más agresivo */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Forzar el color del viewport en iOS */
+  html, body {
+    background-color: #0a0a0a !important;
+  }
+  
+  html:not(.dark), body:not(.dark) {
+    background-color: white !important;
+  }
+  
+  /* Fix específico para el área del safe area en iOS */
+  html::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0);
+    background-color: #0a0a0a !important;
+    z-index: 48;
+    pointer-events: none;
+  }
+  
+  html:not(.dark)::after {
+    background-color: white !important;
+  }
+}
+
+/* Optimizaciones adicionales para móvil */
+@media (max-width: 640px) {
+  /* Ajustar espaciado en móvil pequeño */
+  .section-scroll-fix {
+    scroll-margin-top: 80px;
+  }
+  
+  /* Optimizar padding en móvil */
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Ajustar tamaños de texto en móvil */
+  h1, h2, h3 {
+    line-height: 1.2;
+  }
+  
+  /* Mejorar espaciado entre elementos */
+  .space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+  
+  .space-y-6 > * + * {
+    margin-top: 1.5rem;
+  }
+  
+  .space-y-8 > * + * {
+    margin-top: 2rem;
+  }
+}
+
+/* Optimizaciones para tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+  section[id] {
+    min-height: 95vh;
+  }
+  
+  .section-scroll-fix {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* Clases específicas para optimizar secciones reviews y CTA */
+.reviews-section-mobile {
+  min-height: 85vh;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cta-section-mobile {
+  min-height: 85vh;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* Optimizaciones para el contenido de las secciones en móvil */
+@media (max-width: 768px) {
+  .reviews-section-mobile .grid {
+    gap: 1rem;
+  }
+  
+  .cta-section-mobile .grid {
+    gap: 1rem;
+  }
+  
+  /* Ajustar espaciado de botones en móvil */
+  .cta-section-mobile button {
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Optimizar texto en móvil */
+  .reviews-section-mobile h2,
+  .cta-section-mobile h2 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    margin-bottom: 1rem;
+  }
+  
+  .reviews-section-mobile p,
+  .cta-section-mobile p {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Optimizaciones específicas para CTA en móvil */
+  .cta-section-mobile {
+    min-height: 80vh;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  .cta-section-mobile .flex {
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+  
+  /* Reducir espaciado entre elementos en móvil */
+  .cta-section-mobile h2 {
+    margin-bottom: 0.75rem;
+  }
+  
+  .cta-section-mobile p {
+    margin-bottom: 1rem;
+  }
+  
+  .cta-section-mobile .grid {
+    margin-bottom: 1rem;
+  }
+  
+  .cta-section-mobile .flex.flex-col {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Asegurar que las secciones no sean demasiado altas en pantallas pequeñas */
+@media (max-height: 700px) and (max-width: 768px) {
+  section[id="reviews"],
+  section[id="contact"] {
+    min-height: 80vh;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  /* Optimizaciones específicas para CTA en pantallas pequeñas */
+  .cta-section-mobile {
+    min-height: 75vh;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  
+  .cta-section-mobile .flex {
+    padding-top: 1rem;
+  }
+}
+
+/* Optimizaciones para móvil muy pequeño */
+@media (max-width: 480px) {
+  .cta-section-mobile {
+    min-height: 75vh;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  
+  .cta-section-mobile .flex {
+    padding-top: 1rem;
+  }
+  
+  .cta-section-mobile h2 {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .cta-section-mobile p {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .cta-section-mobile .grid {
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .cta-section-mobile button {
+    margin-bottom: 0.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Optimización final para sección CTA en móvil */
+@media (max-width: 768px) {
+  section[id="contact"].cta-section-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  section[id="contact"].cta-section-mobile > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+  }
+  
+  section[id="contact"].cta-section-mobile .text-center {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Optimizaciones específicas para el hero en móvil */
+@media (max-width: 768px) {
+  /* Aumentar espaciado entre elementos del hero en móvil */
+  .bg-white.dark\\:bg-converzia-dark .flex.flex-col {
+    gap: 3rem !important;
+  }
+  
+  /* Espaciado específico para el título principal */
+  .bg-white.dark\\:bg-converzia-dark h1,
+  .bg-white.dark\\:bg-converzia-dark .text-3xl,
+  .bg-white.dark\\:bg-converzia-dark .text-5xl {
+    margin-bottom: 3rem;
+  }
+  
+  /* Espaciado para la descripción */
+  .bg-white.dark\\:bg-converzia-dark .font-light {
+    margin-bottom: 3rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  
+  /* Espaciado para el botón */
+  .bg-white.dark\\:bg-converzia-dark .bg-converzia-lime {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  
+  /* Espaciado para el social proof */
+  .bg-white.dark\\:bg-converzia-dark .text-gray-400 {
+    margin-top: 3.5rem;
+  }
+  
+  /* Asegurar que el hero ocupe mejor el espacio en móvil */
+  .bg-white.dark\\:bg-converzia-dark {
+    min-height: 100vh;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  
+  /* Optimizar el contenedor principal del hero */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30 {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Optimizaciones para móvil muy pequeño */
+@media (max-width: 480px) {
+  .bg-white.dark\\:bg-converzia-dark .flex.flex-col {
+    gap: 2.5rem !important;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark h1,
+  .bg-white.dark\\:bg-converzia-dark .text-3xl,
+  .bg-white.dark\\:bg-converzia-dark .text-5xl {
+    margin-bottom: 2.5rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .font-light {
+    margin-bottom: 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .bg-converzia-lime {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .text-gray-400 {
+    margin-top: 3rem;
+  }
+  
+  /* Ajustes adicionales para pantallas muy pequeñas */
+  .bg-white.dark\\:bg-converzia-dark {
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30 {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  /* Optimizaciones específicas para el carrusel en pantallas muy pequeñas */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full {
+    margin-top: 6rem;
+    padding-top: 3rem;
+    position: relative;
+    bottom: -3rem;
+  }
+  
+  /* Asegurar que el carrusel se vea completamente en pantallas pequeñas */
+  .bg-white.dark\\:bg-converzia-dark .overflow-x-hidden {
+    overflow: visible;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Optimizaciones adicionales para el hero en móvil */
+@media (max-width: 768px) {
+  /* Asegurar que el hero use toda la altura disponible */
+  .bg-white.dark\\:bg-converzia-dark.overflow-x-hidden {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  /* Distribuir mejor el espacio vertical */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.flex.flex-col {
+    flex: 1;
+    justify-content: space-around;
+    min-height: 80vh;
+  }
+  
+  /* Ajustar el marquee para que esté mejor posicionado */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full {
+    margin-top: auto;
+    padding-bottom: 2rem;
+  }
+  
+  /* Optimizaciones específicas para el carrusel de logos en móvil */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full .w-full {
+    margin-top: 4rem;
+    padding-top: 2rem;
+  }
+  
+  /* Asegurar que el carrusel no se corte en móvil */
+  .bg-white.dark\\:bg-converzia-dark .overflow-x-hidden {
+    overflow: visible;
+  }
+  
+  /* Posicionar el carrusel más abajo en móvil */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full {
+    position: relative;
+    bottom: -2rem;
+  }
+}
+
+/* Optimizaciones para pantallas medianas en móvil */
+@media (min-width: 481px) and (max-width: 768px) {
+  .bg-white.dark\\:bg-converzia-dark .flex.flex-col {
+    gap: 2.75rem !important;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark h1,
+  .bg-white.dark\\:bg-converzia-dark .text-3xl,
+  .bg-white.dark\\:bg-converzia-dark .text-5xl {
+    margin-bottom: 2.75rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .font-light {
+    margin-bottom: 2.75rem;
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .bg-converzia-lime {
+    margin-top: 2.75rem;
+    margin-bottom: 2.75rem;
+  }
+  
+  .bg-white.dark\\:bg-converzia-dark .text-gray-400 {
+    margin-top: 3.25rem;
+  }
+  
+  /* Optimizaciones específicas para el carrusel en pantallas medianas */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full {
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    position: relative;
+    bottom: -2.5rem;
+  }
+  
+  /* Asegurar que el carrusel se vea correctamente */
+  .bg-white.dark\\:bg-converzia-dark .overflow-x-hidden {
+    overflow: visible;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Optimización final para el carrusel en móvil */
+@media (max-width: 768px) {
+  /* Asegurar que el contenedor del hero tenga suficiente espacio para el carrusel */
+  .bg-white.dark\\:bg-converzia-dark {
+    min-height: 120vh;
+    padding-bottom: 6rem;
+  }
+  
+  /* Optimizar la distribución del espacio para incluir el carrusel */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.flex.flex-col {
+    min-height: 70vh;
+  }
+  
+  /* Asegurar que el carrusel esté completamente visible */
+  .bg-white.dark\\:bg-converzia-dark .relative.z-30.w-full {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Optimizaciones específicas para WebPortfolio en móvil */
+@media (max-width: 768px) {
+  /* Ajustar la flecha de volver atrás para que no choque con el título */
+  .bg-black .fixed.top-4.left-4 {
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+  }
+  
+  /* Asegurar que el título tenga suficiente espacio en móvil */
+  .bg-black .relative.z-20 {
+    padding-top: 4rem;
+  }
+  
+  /* Optimizar el Header del parallax en móvil */
+  .bg-black .max-w-7xl.relative.mx-auto {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  /* Ajustar el espaciado del título en móvil */
+  .bg-black h1.text-2xl.md\\:text-7xl {
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  
+  /* Optimizar el espaciado de la descripción */
+  .bg-black .max-w-2xl.text-base.md\\:text-xl {
+    margin-top: 1rem;
+    line-height: 1.4;
+  }
+  
+  /* Ajustar el contenedor principal del parallax */
+  .bg-black .min-h-screen {
+    min-height: 80vh;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  /* Optimizar el espaciado entre filas de tarjetas en móvil */
+  .bg-black .block.md\\:hidden .flex.flex-row {
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 1rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  
+  /* Ocultar scrollbar en móvil */
+  .bg-black .block.md\\:hidden .flex.flex-row::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Asegurar que las tarjetas se vean correctamente en móvil */
+  .bg-black .group {
+    margin: 0 0.5rem;
+    min-width: 18rem;
+    max-width: 20rem;
+    flex-shrink: 0;
+  }
+  
+  /* Optimizar el espaciado entre tarjetas en móvil */
+  .bg-black .space-x-2 {
+    gap: 1rem;
+  }
+  
+  /* Centrar las filas en móvil */
+  .bg-black .block.md\\:hidden .justify-center {
+    justify-content: center;
+  }
+  
+  /* Asegurar que se vean bien las 3 filas */
+  .bg-black .block.md\\:hidden {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  /* Optimizar el espaciado vertical entre filas */
+  .bg-black .block.md\\:hidden .mb-2 {
+    margin-bottom: 0;
+  }
+  
+  /* Asegurar que se vean bien las 4 filas */
+  .bg-black .block.md\\:hidden {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  /* Optimizar el espaciado vertical entre filas */
+  .bg-black .block.md\\:hidden .mb-2 {
+    margin-bottom: 0;
+  }
+  
+  /* Ajustar la altura del contenedor para 4 filas */
+  .bg-black .min-h-screen {
+    min-height: 90vh;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Optimizaciones para móvil muy pequeño */
+@media (max-width: 480px) {
+  /* Ajustar aún más la flecha en pantallas muy pequeñas */
+  .bg-black .fixed.top-4.left-4 {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  
+  /* Reducir el padding superior en pantallas muy pequeñas */
+  .bg-black .relative.z-20 {
+    padding-top: 3rem;
+  }
+  
+  /* Optimizar el Header para pantallas muy pequeñas */
+  .bg-black .max-w-7xl.relative.mx-auto {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  /* Ajustar el tamaño del título en pantallas muy pequeñas */
+  .bg-black h1.text-2xl.md\\:text-7xl {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Optimizar la descripción en pantallas muy pequeñas */
+  .bg-black .max-w-2xl.text-base.md\\:text-xl {
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+    line-height: 1.3;
+  }
+  
+  /* Ajustar el contenedor del parallax en pantallas muy pequeñas */
+  .bg-black .min-h-screen {
+    min-height: 80vh;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  /* Optimizar el espaciado entre filas en pantallas muy pequeñas */
+  .bg-black .block.md\\:hidden {
+    gap: 1rem;
+  }
+  
+  /* Ajustar el margen de las tarjetas en pantallas muy pequeñas */
+  .bg-black .group {
+    margin: 0 0.25rem;
+    min-width: 16rem;
+    max-width: 18rem;
+    flex-shrink: 0;
+  }
+  
+  /* Optimizar el espaciado entre tarjetas en pantallas muy pequeñas */
+  .bg-black .space-x-2 {
+    gap: 0.75rem;
+  }
+  
+  /* Asegurar que se vean bien las 4 filas en pantallas muy pequeñas */
+  .bg-black .block.md\\:hidden .flex.flex-row {
+    margin-bottom: 1rem;
+    padding: 0 0.5rem;
+  }
+}

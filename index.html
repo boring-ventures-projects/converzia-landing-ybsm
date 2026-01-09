@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Converzia - Agencia de Marketing Digital que Genera Resultados Reales</title>
+    <meta name="title" content="Converzia - Agencia de Marketing Digital que Genera Resultados Reales" />
+    <meta name="description" content="Transforma tu negocio con las soluciones de marketing digital de Converzia. Ayudamos a empresas a escalar a través de marketing estratégico y optimización de conversión. Consultoría gratuita." />
+    <meta name="keywords" content="marketing digital, agencia marketing, SEO, Google Ads, Meta Ads, conversión, ROI, Madrid, España, consultoría digital, estrategia marketing" />
+    <meta name="author" content="Converzia" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Spanish" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://converzia.es" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://converzia.es" />
+    <meta property="og:title" content="Converzia - Agencia de Marketing Digital que Genera Resultados Reales" />
+    <meta property="og:description" content="Transforma tu negocio con las soluciones de marketing digital de Converzia. Ayudamos a empresas a escalar a través de marketing estratégico y optimización de conversión." />
+    <meta property="og:image" content="https://converzia.es/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Converzia" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://converzia.es" />
+    <meta name="twitter:title" content="Converzia - Agencia de Marketing Digital que Genera Resultados Reales" />
+    <meta name="twitter:description" content="Transforma tu negocio con las soluciones de marketing digital de Converzia. Ayudamos a empresas a escalar a través de marketing estratégico y optimización de conversión." />
+    <meta name="twitter:image" content="https://converzia.es/og-image.jpg" />
+    <meta name="twitter:creator" content="@converzia" />
+    <meta name="twitter:site" content="@converzia" />
+
+    <!-- Additional SEO Meta Tags -->
+    <meta name="theme-color" content="hsl(225, 15%, 7%)" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="msapplication-TileColor" content="hsl(225, 15%, 7%)" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Converzia",
+      "url": "https://converzia.es",
+      "logo": "https://converzia.es/logo.png",
+      "description": "Agencia de marketing digital especializada en estrategias de crecimiento y optimización de conversión para empresas.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madrid",
+        "addressCountry": "España"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+34-637266736",
+        "contactType": "customer service",
+        "email": "Info@converzia.es"
+      },
+      "sameAs": [
+        "https://www.facebook.com/converziabolivia",
+        "https://www.instagram.com/converzia.marketing/",
+        "https://www.linkedin.com/in/milenkamontesdeoca101"
+      ],
+      "foundingDate": "2024",
+      "areaServed": "España",
+      "serviceType": "Marketing Digital"
+    }
+    </script>
+  </head>
+
+  <body>
+    <script>
+      // Detectar dispositivo móvil y aplicar dark mode inmediatamente
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      
+      if (isMobile) {
+        // En móviles, forzar dark mode
+        document.documentElement.classList.add('dark');
+      } else {
+        // En desktop, usar preferencia guardada
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
